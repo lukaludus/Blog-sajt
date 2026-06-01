@@ -2,7 +2,7 @@
 title: "Dobrodošli na moj blog"
 date: "2026-05-30"
 description: "Prvi post na novom blogu — par reči o tome šta ovde možeš da očekuješ."
-cover: "/images/dobrodosli.png"
+cover: "/images/slika-1.jpg"
 ---
 
 Dobrodošli! Ovo je prvi post na mom novom blogu. Ovde ću pisati o stvarima koje

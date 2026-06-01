@@ -46,7 +46,7 @@ export default async function PostPage({
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <Link
         href="/blog"
-        className="text-sm text-zinc-500 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
+        className="text-sm text-ink-soft transition-colors hover:text-ink"
       >
         ← Nazad na blog
       </Link>
@@ -56,18 +56,18 @@ export default async function PostPage({
           {post.date && (
             <time
               dateTime={post.date}
-              className="text-sm text-zinc-500 dark:text-zinc-400"
+              className="text-sm text-ink-soft"
             >
               {formatDate(post.date)}
             </time>
           )}
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-black dark:text-zinc-50">
+          <h1 className="mt-2 text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {post.title}
           </h1>
         </header>
 
         {post.cover && (
-          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-black/[.08] dark:border-white/[.145]">
+          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-ink/10">
             <Image
               src={post.cover}
               alt={post.title}
@@ -79,7 +79,7 @@ export default async function PostPage({
           </div>
         )}
 
-        <div className="prose prose-zinc max-w-none dark:prose-invert">
+        <div className="prose prose-stone max-w-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {post.content}
           </ReactMarkdown>

@@ -11,18 +11,19 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <main className="flex-1 bg-white">
+      <div className="mx-auto w-full max-w-3xl px-6 py-16">
       <header className="mb-12">
-        <h1 className="text-3xl font-bold tracking-tight text-black dark:text-zinc-50">
+        <h1 className="text-4xl font-semibold tracking-tight text-ink">
           Blog
         </h1>
-        <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 text-lg text-ink-soft">
           Beleške, vodiči i razmišljanja — sve na jednom mestu.
         </p>
       </header>
 
       {posts.length === 0 ? (
-        <p className="text-zinc-600 dark:text-zinc-400">
+        <p className="text-ink-soft">
           Još nema objavljenih postova. Uskoro stiže prvi!
         </p>
       ) : (
@@ -32,6 +33,7 @@ export default function BlogPage() {
           ))}
         </div>
       )}
+      </div>
     </main>
   );
 }

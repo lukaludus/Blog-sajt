@@ -2,7 +2,7 @@
 title: "Prvi koraci: kako da dodam novi post"
 date: "2026-05-28"
 description: "Kratak vodič kroz to kako se dodaje novi tekst na blog — samo jedan Markdown fajl."
-cover: "/images/prvi-koraci.png"
+cover: "/images/slika-2.jpg"
 ---
 
 Dodavanje novog posta je namerno jednostavno: napraviš jedan Markdown fajl i to

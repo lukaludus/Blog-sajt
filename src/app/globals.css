@@ -1,27 +1,43 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Jedinstvena topla paleta — bez automatskog dark moda */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3ecdf;
+  --foreground: #211d1a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Topla krem paleta (izvedena iz footera) */
+  --color-cream: #f3ecdf;
+  --color-cream-light: #faf5ec;
+  --color-cream-dark: #ebe1cf;
+  --color-ink: #211d1a;
+  --color-ink-soft: #6f665c;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Naslovi koriste elegantni serif (Fraunces) */
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+/* Lakša težina naslova u tekstu posta — elegantnije, manje "bold" */
+.prose :is(h1, h2, h3) {
+  font-weight: 600;
 }

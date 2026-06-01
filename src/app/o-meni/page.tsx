@@ -7,9 +7,20 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <article className="prose prose-zinc max-w-none dark:prose-invert">
+    <main className="flex-1 bg-white">
+      <article className="prose prose-stone mx-auto max-w-3xl px-6 py-16">
         <h1>O meni</h1>
+
+        <div className="not-prose my-10 overflow-hidden rounded-2xl border border-ink/10 shadow-sm">
+          <video
+            src="/video-o-meni.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="aspect-video w-full bg-ink"
+          />
+        </div>
 
         <p>
           Zdravo! Ja sam Luka. Ovo je moj lični kutak na internetu gde pišem o
