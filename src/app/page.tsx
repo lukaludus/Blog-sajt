@@ -3,6 +3,7 @@ import PostCard from "@/components/PostCard";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import ScrollQuote from "@/components/ScrollQuote";
+import Newsletter from "@/components/Newsletter";
 import { getAllPosts } from "@/lib/posts";
 
 const features = [
@@ -169,6 +170,9 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Newsletter — prijava sa galerijom koja se prevlači */}
+      <Newsletter />
 
       {/* CTA */}
       <section className="bg-ink text-cream">

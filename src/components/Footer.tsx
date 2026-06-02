@@ -23,6 +23,7 @@ const columns: { heading: string; links: FooterLink[] }[] = [
     links: [
       { label: "Početna", href: "/" },
       { label: "O meni", href: "/o-meni" },
+      { label: "Kontakt", href: "/kontakt" },
     ],
   },
   {

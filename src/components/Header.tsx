@@ -20,6 +20,9 @@ export default function Header() {
           <Link href="/blog" className="transition-colors hover:text-ink">
             Blog
           </Link>
+          <Link href="/kontakt" className="transition-colors hover:text-ink">
+            Kontakt
+          </Link>
         </nav>
       </div>
     </header>

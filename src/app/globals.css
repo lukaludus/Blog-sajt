@@ -24,6 +24,34 @@
   --font-display: var(--font-fraunces);
 }
 
+/* Beskonačna horizontalna traka (newsletter galerija) — pomera se sama.
+   Sadržaj je dupliran u JSX-u, pa pomeranje za -50% daje besšavnu petlju. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+/* Pauza na hover (kao na patta.nl) */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Poštuj korisnike koji su isključili animacije */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

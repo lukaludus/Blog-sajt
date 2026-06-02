@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import ShareButtons from "@/components/ShareButtons";
 import { formatDate, getAllSlugs, getPostBySlug } from "@/lib/posts";
 
 type Params = { slug: string };
@@ -43,48 +44,56 @@ export default async function PostPage({
   if (!post) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <Link
-        href="/blog"
-        className="text-sm text-ink-soft transition-colors hover:text-ink"
-      >
-        ← Nazad na blog
-      </Link>
-
-      <article className="mt-8">
-        <header className="mb-8">
-          {post.date && (
-            <time
-              dateTime={post.date}
-              className="text-sm text-ink-soft"
-            >
-              {formatDate(post.date)}
-            </time>
-          )}
-          <h1 className="mt-2 text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+    <main className="bg-white">
+      {post.cover && (
+        <section className="relative flex h-[66vh] w-full items-center justify-center overflow-hidden">
+          <Image
+            src={post.cover}
+            alt={post.title}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          {/* Zatamnjenje preko slike da bi se beli tekst čitao */}
+          <div className="absolute inset-0 bg-black/60" />
+          <h1 className="relative z-10 max-w-4xl px-6 text-center text-4xl font-medium tracking-tight text-white sm:text-5xl md:text-6xl">
             {post.title}
           </h1>
-        </header>
+        </section>
+      )}
 
-        {post.cover && (
-          <div className="relative mb-10 aspect-[1200/630] w-full overflow-hidden rounded-xl border border-ink/10">
-            <Image
-              src={post.cover}
-              alt={post.title}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
-            />
+      <div className="mx-auto w-full max-w-3xl px-6 py-16">
+        <Link
+          href="/blog"
+          className="text-sm text-ink-soft transition-colors hover:text-ink"
+        >
+          ← Nazad na blog
+        </Link>
+
+        <article className="mt-8">
+          <header className="mb-8">
+            {post.date && (
+              <time dateTime={post.date} className="text-sm text-ink-soft">
+                {formatDate(post.date)}
+              </time>
+            )}
+            {!post.cover && (
+              <h1 className="mt-2 text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+                {post.title}
+              </h1>
+            )}
+          </header>
+
+          <div className="prose prose-stone max-w-none">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {post.content}
+            </ReactMarkdown>
           </div>
-        )}
 
-        <div className="prose prose-stone max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {post.content}
-          </ReactMarkdown>
-        </div>
-      </article>
+          <ShareButtons title={post.title} />
+        </article>
+      </div>
     </main>
   );
 }
